@@ -108,13 +108,12 @@ app.get('/user/:email', async (req, res) => {
     console.log("Found user:", user);
     res.json(user);
 });
-
-console.log(process.env.MONGO_URI)
+const PORT = process.env.PORT || 3000;
 mongoose.connect(process.env.MONGO_URI
 )
   .then(() => {
     console.log("MongoDB connected")
-    app.listen(3000, () => {
+    app.listen(PORT, () => {
     console.log("Server running on port 3000");
 }); 
 } )
