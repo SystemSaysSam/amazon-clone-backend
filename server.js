@@ -90,7 +90,11 @@ app.post('/login', async (req, res) => {
     }
 });
 app.get('/orders', async (req, res) => {
-    const orders = await Order.find();
+    
+    const { email } = req.query;
+    console.log('Email received:', email);
+    const orders = await Order.find({email});
+    console.log('Email orders:', orders);
     res.json(orders);
 });
 app.get('/user/:email', async (req, res) => {
