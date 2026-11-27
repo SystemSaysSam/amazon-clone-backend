@@ -65,7 +65,8 @@ app.post('/login', async (req, res) => {
     try {
         const { email, password } = req.body;
         const emailRegex = /\S+@\S+\.\S+/;      
-        // Step 1: find user by email
+
+        // Step 1: check if email
         
         if(!emailRegex.test(req.body.email)){
             return res.status(400).send("Invalid Email Format");
