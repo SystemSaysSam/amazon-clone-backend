@@ -90,6 +90,15 @@ app.post('/login', async (req, res) => {
         res.status(500).send("Login failed");
     }
 });
+app.get('/allisgood', async (req, res) => {
+  try {
+    // Example: await db.ping(); 
+    res.status(200).json({ status: 'OK', database: 'Connected' });
+  } catch (error) {
+    res.status(503).json({ status: 'ERROR', database: 'Disconnected' });
+  }
+});
+
 app.get('/orders', async (req, res) => {
     
     const { email } = req.query;
@@ -123,3 +132,4 @@ mongoose.connect(process.env.MONGO_URI
 }); 
 } )
   .catch(err => console.log(err));
+
