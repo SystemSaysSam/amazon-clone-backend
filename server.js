@@ -86,7 +86,7 @@ app.post('/signup', async (req, res) => {
         ![address, pincode, name].every(value =>
             typeof value === 'string' && value.trim()
         )) {
-        return res.status(400).json({ message: 'Check signup fields and password confirmation' });
+        return res.status(400).json({ message: 'Check signup fields and password confirmation password should be atleast 8 characters' });
     }
 
     try {
